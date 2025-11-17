@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B3 SmallCaps Intelligence | Dashboard Executivo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="nav-logo-icon">B3</div>
+                <span class="logo-text">SmallCaps Intelligence</span>
+                <span class="version-badge">v2.0 EXEC</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="dashboard.html" class="nav-link active">Dashboard</a></li>
+                <li><a href="analysis.html" class="nav-link">Análise Profunda</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Executive Header with KPIs -->
+    <header class="executive-header">
+        <div class="header-content-exec">
+            <div class="header-main-exec">
+                <h1 class="executive-title">Dashboard Executivo</h1>
+                <p class="executive-subtitle">Inteligência Acionável para SmallCaps B3</p>
+            </div>
+            
+            <!-- KPI Cards -->
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-icon">📊</div>
+                    <div class="kpi-data">
+                        <div class="kpi-value" id="total-companies">21</div>
+                        <div class="kpi-label">Empresas</div>
+                    </div>
+                </div>
+                <div class="kpi-card kpi-success">
+                    <div class="kpi-icon">🎯</div>
+                    <div class="kpi-data">
+                        <div class="kpi-value" id="strong-buy-count">12</div>
+                        <div class="kpi-label">Strong Buy</div>
+                    </div>
+                </div>
+                <div class="kpi-card kpi-info">
+                    <div class="kpi-icon">📈</div>
+                    <div class="kpi-data">
+                        <div class="kpi-value" id="avg-upside">+28%</div>
+                        <div class="kpi-label">Upside Médio</div>
+                    </div>
+                </div>
+                <div class="kpi-card kpi-warning">
+                    <div class="kpi-icon">⚡</div>
+                    <div class="kpi-data">
+                        <div class="kpi-value" id="active-alerts">5</div>
+                        <div class="kpi-label">Alertas Ativos</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        
+        <!-- Smart Filters Section -->
+        <section class="smart-filters-section">
+            <div class="section-header-smart">
+                <h2 class="section-title-smart">
+                    <span class="title-icon">🎯</span>
+                    Filtros Inteligentes
+                </h2>
+                <div class="filter-actions">
+                    <button class="btn-filter-action" onclick="clearFilters()">
+                        <span>🔄</span> Limpar
+                    </button>
+                </div>
+            </div>
+
+            <div class="filters-grid-smart">
+                <!-- Search -->
+                <div class="filter-card">
+                    <label class="filter-label-smart">
+                        <span class="filter-icon">🔍</span>
+                        Buscar
+                    </label>
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        class="filter-input-smart" 
+                        placeholder="Ticker ou Empresa..."
+                    >
+                </div>
+
+                <!-- Pod Filter -->
+                <div class="filter-card">
+                    <label class="filter-label-smart">
+                        <span class="filter-icon">🎯</span>
+                        Tese (Pod)
+                    </label>
+                    <select id="pod-filter" class="filter-select-smart">
+                        <option value="all">Todos</option>
+                        <option value="Pod Secular">🚀 Secular</option>
+                        <option value="Pod Global">🌍 Global</option>
+                        <option value="Pod Selic">💰 Selic</option>
+                    </select>
+                </div>
+
+                <!-- Sector Filter -->
+                <div class="filter-card">
+                    <label class="filter-label-smart">
+                        <span class="filter-icon">🏢</span>
+                        Setor
+                    </label>
+                    <select id="sector-filter" class="filter-select-smart">
+                        <option value="all">Todos</option>
+                    </select>
+                </div>
+
+                <!-- Score Filter -->
+                <div class="filter-card">
+                    <label class="filter-label-smart">
+                        <span class="filter-icon">⭐</span>
+                        Score Mínimo
+                    </label>
+                    <select id="score-filter" class="filter-select-smart">
+                        <option value="0">Todos</option>
+                        <option value="80">80+ (Excelente)</option>
+                        <option value="70">70+ (Bom)</option>
+                        <option value="60">60+ (Moderado)</option>
+                    </select>
+                </div>
+
+                <!-- Recommendation Filter -->
+                <div class="filter-card">
+                    <label class="filter-label-smart">
+                        <span class="filter-icon">💡</span>
+                        Recomendação
+                    </label>
+                    <select id="recommendation-filter" class="filter-select-smart">
+                        <option value="all">Todas</option>
+                        <option value="STRONG BUY">Strong Buy</option>
+                        <option value="BUY">Buy</option>
+                        <option value="HOLD">Hold</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Action Insights Section -->
+        <section class="insights-section">
+            <div class="section-header-insights">
+                <h2 class="section-title-insights">
+                    <span class="title-icon">💡</span>
+                    Insights Acionáveis
+                </h2>
+                <button class="btn-refresh-insights" onclick="refreshInsights()">
+                    <span>🔄</span> Atualizar
+                </button>
+            </div>
+
+            <div class="insights-grid" id="insights-container">
+                <!-- Populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Companies Table -->
+        <section class="table-section">
+            <div class="section-header-table">
+                <h2 class="section-title-table">
+                    <span class="title-icon">📈</span>
+                    Ranking de Empresas
+                </h2>
+                <div class="table-controls">
+                    <div class="table-info">
+                        <span id="filtered-count">21</span> empresas
+                    </div>
+                    <button class="btn-export" id="export-btn">
+                        <span>📥</span> Exportar
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="data-table" id="companies-table">
+                    <thead>
+                        <tr>
+                            <th class="th-checkbox">
+                                <input type="checkbox" id="select-all" class="select-checkbox">
+                            </th>
+                            <th class="th-sort" data-sort="ranking">
+                                <div class="th-content">Rank <span class="sort-icon">↕</span></div>
+                            </th>
+                            <th class="th-sort" data-sort="ticker">
+                                <div class="th-content">Ticker <span class="sort-icon">↕</span></div>
+                            </th>
+                            <th class="th-sort" data-sort="name">
+                                <div class="th-content">Empresa <span class="sort-icon">↕</span></div>
+                            </th>
+                            <th class="th-sort" data-sort="sector">
+                                <div class="th-content">Setor <span class="sort-icon">↕</span></div>
+                            </th>
+                            <th class="th-sort" data-sort="pod">
+                                <div class="th-content">Tese <span class="sort-icon">↕</span></div>
+                            </th>
+                            <th class="th-sort" data-sort="score">
+                                <div class="th-content">Score <span class="sort-icon">↕</span></div>
+                            </th>
+                            <th class="th-sort" data-sort="currentPrice">
+                                <div class="th-content">Preço <span class="sort-icon">↕</span></div>
+                            </th>
+                            <th class="th-sort th-highlight" data-sort="upside">
+                                <div class="th-content">Upside 1Y <span class="sort-icon">↕</span></div>
+                            </th>
+                            <th class="th-sort" data-sort="metrics.roe">
+                                <div class="th-content">ROE <span class="sort-icon">↕</span></div>
+                            </th>
+                            <th class="th-sort" data-sort="metrics.pe">
+                                <div class="th-content">P/L <span class="sort-icon">↕</span></div>
+                            </th>
+                            <th class="th-sort" data-sort="confidence">
+                                <div class="th-content">Conviction <span class="sort-icon">↕</span></div>
+                            </th>
+                            <th class="th-actions">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="companies-table-body">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <!-- Compare Floating Button -->
+    <div class="compare-section">
+        <button class="compare-btn" id="compare-btn" disabled onclick="openCompareModal()">
+            <span class="compare-icon">⚖️</span>
+            <span class="compare-text">
+                Comparar (<span id="compare-count">0</span>)
+            </span>
+        </button>
+    </div>
+
+    <!-- Analysis Modal -->
+    <div class="modal" id="analysis-modal">
+        <div class="modal-overlay" onclick="closeAnalysisModal()"></div>
+        <div class="modal-content modal-xlarge">
+            <div class="modal-header">
+                <div class="modal-header-left">
+                    <div class="modal-ticker" id="modal-ticker"></div>
+                    <div class="modal-company" id="modal-company"></div>
+                </div>
+                <button class="modal-close" onclick="closeAnalysisModal()">✕</button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Content populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Compare Modal (Enhanced) -->
+    <div class="modal" id="compare-modal">
+        <div class="modal-overlay" onclick="closeCompareModal()"></div>
+        <div class="modal-content modal-fullscreen">
+            <div class="modal-header">
+                <div class="modal-header-left">
+                    <div class="modal-title">Comparação Detalhada</div>
+                    <div class="modal-subtitle">Análise lado a lado com drivers e sensibilidade</div>
+                </div>
+                <button class="modal-close" onclick="closeCompareModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="compare-grid" id="compare-grid">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="footer-main">
+                <strong>B3 SmallCaps Intelligence Platform</strong> • Dashboard Executivo v2.0 • Atualizado em Novembro 2025
+            </p>
+            <p class="footer-disclaimer">
+                Disclaimer: Sistema para análise educacional. Não constitui recomendação de investimento.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="utils.js"></script>
+    <script src="data-companies-enhanced.js"></script>
+    <script src="scoring-engine.js"></script>
+    <script src="drivers-engine.js"></script>
+    <script src="ui-manager.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

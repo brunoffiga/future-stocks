@@ -1,0 +1,51 @@
+{
+  "generated_at": "2025-11-17T12:00:00.000Z",
+  "companies": [
+    {"ticker": "PLPL3", "name": "Plano & Plano", "sector": "Construção Civil", "marketCap": 3400000000},
+    {"ticker": "CURY3", "name": "Cury", "sector": "Construção Civil", "marketCap": 5600000000},
+    {"ticker": "DIRR3", "name": "Direcional", "sector": "Construção Civil", "marketCap": 4850000000},
+    {"ticker": "PETR4", "name": "Petrobras", "sector": "Petróleo e Gás", "marketCap": 425000000000},
+    {"ticker": "VALE3", "name": "Vale", "sector": "Mineração", "marketCap": 285000000000},
+    {"ticker": "PRIO3", "name": "PetroRio", "sector": "Petróleo e Gás", "marketCap": 38000000000},
+    {"ticker": "WEGE3", "name": "WEG", "sector": "Bens de Capital", "marketCap": 68000000000},
+    {"ticker": "ITUB4", "name": "Itaú Unibanco", "sector": "Bancos", "marketCap": 315000000000},
+    {"ticker": "BBAS3", "name": "Banco do Brasil", "sector": "Bancos", "marketCap": 110000000000},
+    {"ticker": "SUZB3", "name": "Suzano", "sector": "Papel e Celulose", "marketCap": 65000000000},
+    {"ticker": "MGLU3", "name": "Magazine Luiza", "sector": "Varejo", "marketCap": 28000000000},
+    {"ticker": "LREN3", "name": "Lojas Renner", "sector": "Varejo", "marketCap": 18000000000},
+    {"ticker": "RADL3", "name": "Raia Drogasil", "sector": "Varejo", "marketCap": 42000000000},
+    {"ticker": "VIVT3", "name": "Vivo", "sector": "Telecom", "marketCap": 85000000000},
+    {"ticker": "ELET3", "name": "Eletrobras", "sector": "Energia Elétrica", "marketCap": 75000000000}
+  ],
+  "drivers": [
+    {"id": "Selic", "name": "Taxa Selic", "type": "macro"},
+    {"id": "Brent", "name": "Petróleo Brent", "type": "commodity"},
+    {"id": "Iron_Ore", "name": "Minério de Ferro", "type": "commodity"},
+    {"id": "USD_BRL", "name": "Câmbio USD/BRL", "type": "macro"},
+    {"id": "FOEX_celulose", "name": "Celulose (FOEX)", "type": "commodity"},
+    {"id": "Inflation", "name": "IPCA / Inflação", "type": "macro"},
+    {"id": "GDP_Growth", "name": "PIB Brasil", "type": "macro"},
+    {"id": "China_Demand", "name": "Demanda China", "type": "macro"},
+    {"id": "US_Rates", "name": "Juros EUA (Fed)", "type": "macro"}
+  ],
+  "cells": [
+    {"company": "PLPL3", "driver": "Selic", "exposure_scale": -2.5, "exposure_score": -0.98, "reason": "Juros altos encarecem crédito imobiliário.", "horizon": "curto", "confidence": 0.9, "revenue_weight": 0.9},
+    {"company": "PLPL3", "driver": "Inflation", "exposure_scale": -1.5, "exposure_score": -0.65, "reason": "INCC alto pressiona custos de obra.", "horizon": "medio", "confidence": 0.8, "revenue_weight": 0.7},
+    {"company": "CURY3", "driver": "Selic", "exposure_scale": -2.0, "exposure_score": -0.85, "reason": "Dependência de financiamento bancário.", "horizon": "curto", "confidence": 0.85, "revenue_weight": 0.8},
+    {"company": "PETR4", "driver": "Brent", "exposure_scale": 3.0, "exposure_score": 0.99, "reason": "Receita core atrelada ao petróleo internacional.", "horizon": "imediato", "confidence": 0.95, "revenue_weight": 1.0},
+    {"company": "PETR4", "driver": "USD_BRL", "exposure_scale": 2.0, "exposure_score": 0.76, "reason": "Exportações em dólar e paridade de importação.", "horizon": "imediato", "confidence": 0.9, "revenue_weight": 0.8},
+    {"company": "PRIO3", "driver": "Brent", "exposure_scale": 3.0, "exposure_score": 0.99, "reason": "Pure player de petróleo.", "horizon": "imediato", "confidence": 0.95, "revenue_weight": 1.0},
+    {"company": "VALE3", "driver": "Iron_Ore", "exposure_scale": 3.0, "exposure_score": 0.99, "reason": "Principal produto de receita.", "horizon": "imediato", "confidence": 0.95, "revenue_weight": 1.0},
+    {"company": "VALE3", "driver": "China_Demand", "exposure_scale": 2.5, "exposure_score": 0.85, "reason": "China é o maior consumidor mundial.", "horizon": "medio", "confidence": 0.9, "revenue_weight": 0.9},
+    {"company": "SUZB3", "driver": "FOEX_celulose", "exposure_scale": 3.0, "exposure_score": 0.99, "reason": "Preço da celulose define margem EBITDA.", "horizon": "medio", "confidence": 0.95, "revenue_weight": 1.0},
+    {"company": "SUZB3", "driver": "USD_BRL", "exposure_scale": 2.5, "exposure_score": 0.88, "reason": "Receita predominantemente exportadora.", "horizon": "imediato", "confidence": 0.9, "revenue_weight": 0.9},
+    {"company": "ITUB4", "driver": "Selic", "exposure_scale": 1.5, "exposure_score": 0.55, "reason": "Spreads maiores favorecem margem financeira.", "horizon": "medio", "confidence": 0.8, "revenue_weight": 0.6},
+    {"company": "BBAS3", "driver": "Selic", "exposure_scale": 1.5, "exposure_score": 0.55, "reason": "Ganhos de tesouraria e spread.", "horizon": "medio", "confidence": 0.8, "revenue_weight": 0.6},
+    {"company": "MGLU3", "driver": "Selic", "exposure_scale": -3.0, "exposure_score": -0.99, "reason": "Custo financeiro alto e desestímulo ao consumo.", "horizon": "curto", "confidence": 0.95, "revenue_weight": 1.0},
+    {"company": "MGLU3", "driver": "Inflation", "exposure_scale": -2.0, "exposure_score": -0.75, "reason": "Perda de poder de compra do consumidor.", "horizon": "curto", "confidence": 0.85, "revenue_weight": 0.8},
+    {"company": "LREN3", "driver": "GDP_Growth", "exposure_scale": 2.0, "exposure_score": 0.70, "reason": "Alta correlação com atividade econômica doméstica.", "horizon": "medio", "confidence": 0.8, "revenue_weight": 0.8},
+    {"company": "WEGE3", "driver": "USD_BRL", "exposure_scale": 1.5, "exposure_score": 0.60, "reason": "Receita globalizada beneficia-se de dólar forte.", "horizon": "medio", "confidence": 0.85, "revenue_weight": 0.6},
+    {"company": "WEGE3", "driver": "GDP_Growth", "exposure_scale": 1.0, "exposure_score": 0.35, "reason": "Demanda industrial interna.", "horizon": "longo", "confidence": 0.7, "revenue_weight": 0.4},
+    {"company": "ELET3", "driver": "Inflation", "exposure_scale": 1.0, "exposure_score": 0.40, "reason": "Contratos indexados à inflação (IGP-M/IPCA).", "horizon": "longo", "confidence": 0.9, "revenue_weight": 0.5}
+  ]
+}

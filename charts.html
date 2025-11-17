@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análise Gráfica & Simulador | SmallCaps B3</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                    <div class="nav-logo-icon">B3</div>
+                    <span class="logo-text">SmallCaps B3</span>
+                </a>
+                <span class="version-badge">v2.0</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+                <li><a href="charts.html" class="nav-link active">Análise Gráfica</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="charts-header">
+        <div class="header-content">
+            <h1 class="charts-title">Análise Gráfica & Simulador</h1>
+            <p class="charts-subtitle">Visualizações avançadas e simulação de portfólio</p>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="tab-navigation">
+            <button class="tab-btn active" data-tab="charts" onclick="switchTab('charts')">
+                <span class="tab-icon">📊</span>
+                <span class="tab-text">Gráficos</span>
+            </button>
+            <button class="tab-btn" data-tab="simulator" onclick="switchTab('simulator')">
+                <span class="tab-icon">🎯</span>
+                <span class="tab-text">Simulador</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- CHARTS TAB -->
+        <div id="charts-tab" class="tab-content active">
+            <!-- Company Selector -->
+            <section class="selector-section">
+                <div class="selector-card">
+                    <label class="selector-label">
+                        <span class="selector-icon">🔍</span>
+                        Selecione uma empresa para análise detalhada
+                    </label>
+                    <select id="company-selector" class="selector-dropdown">
+                        <option value="">Escolha uma empresa...</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Charts Grid -->
+            <div class="charts-grid" id="charts-container">
+                <!-- Chart 1: Score Multidimensional (Radar) - DESTAQUE -->
+                <div class="chart-card featured">
+                    <div class="chart-header">
+                        <h3 class="chart-title">
+                            <span class="chart-icon">🎯</span>
+                            Score Multidimensional
+                        </h3>
+                        <p class="chart-description">Análise em 6 dimensões fundamentais</p>
+                    </div>
+                    <div class="chart-canvas-wrapper">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Chart 2: Projeção de Preços - PRINCIPAL -->
+                <div class="chart-card primary">
+                    <div class="chart-header">
+                        <h3 class="chart-title">
+                            <span class="chart-icon">📈</span>
+                            Projeção de Preços
+                        </h3>
+                        <p class="chart-description">Targets temporais e upside potencial</p>
+                    </div>
+                    <div class="chart-canvas-wrapper">
+                        <canvas id="priceProjectionChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Chart 3: Comparação de Métricas - PRINCIPAL -->
+                <div class="chart-card primary">
+                    <div class="chart-header">
+                        <h3 class="chart-title">
+                            <span class="chart-icon">📊</span>
+                            Métricas Fundamentais
+                        </h3>
+                        <p class="chart-description">ROE, ROIC, Margens e Dividendos</p>
+                    </div>
+                    <div class="chart-canvas-wrapper">
+                        <canvas id="metricsChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Chart 4: Performance Histórica - SECUNDÁRIO -->
+                <div class="chart-card secondary">
+                    <div class="chart-header">
+                        <h3 class="chart-title">
+                            <span class="chart-icon">📉</span>
+                            Performance Histórica
+                        </h3>
+                        <p class="chart-description">YTD, 1Y, 3Y, 5Y</p>
+                    </div>
+                    <div class="chart-canvas-wrapper">
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Chart 5: Distribuição por Pod - SECUNDÁRIO -->
+                <div class="chart-card secondary">
+                    <div class="chart-header">
+                        <h3 class="chart-title">
+                            <span class="chart-icon">🎯</span>
+                            Distribuição por Tese
+                        </h3>
+                        <p class="chart-description">Breakdown por Pod</p>
+                    </div>
+                    <div class="chart-canvas-wrapper">
+                        <canvas id="podDistributionChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Chart 6: Top 10 por Score - SECUNDÁRIO -->
+                <div class="chart-card secondary">
+                    <div class="chart-header">
+                        <h3 class="chart-title">
+                            <span class="chart-icon">⭐</span>
+                            Top 10 por Score
+                        </h3>
+                        <p class="chart-description">Ranking das melhores</p>
+                    </div>
+                    <div class="chart-canvas-wrapper">
+                        <canvas id="top10Chart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Chart 7: Matriz Risco-Retorno - DESTAQUE -->
+                <div class="chart-card featured">
+                    <div class="chart-header">
+                        <h3 class="chart-title">
+                            <span class="chart-icon">🎲</span>
+                            Matriz Risco-Retorno
+                        </h3>
+                        <p class="chart-description">Volatilidade vs Upside Potencial</p>
+                    </div>
+                    <div class="chart-canvas-wrapper">
+                        <canvas id="riskReturnChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SIMULATOR TAB -->
+        <div id="simulator-tab" class="tab-content">
+            <!-- Simulator Header -->
+            <section class="simulator-header-section">
+                <div class="simulator-intro">
+                    <h2 class="simulator-title">
+                        <span class="simulator-icon">🎯</span>
+                        Simulador de Portfólio
+                    </h2>
+                    <p class="simulator-description">
+                        Simule diferentes estratégias de alocação e projeção de patrimônio
+                    </p>
+                </div>
+            </section>
+
+            <!-- Simulator Configuration -->
+            <section class="simulator-config">
+                <div class="config-grid">
+                    <!-- Investment Amount -->
+                    <div class="config-card">
+                        <div class="config-header">
+                            <span class="config-icon">💰</span>
+                            <h3 class="config-title">Valor do Aporte Mensal</h3>
+                        </div>
+                        <div class="config-input-group">
+                            <span class="input-prefix">R$</span>
+                            <input 
+                                type="number" 
+                                id="investment-amount" 
+                                class="config-input" 
+                                value="1000"
+                                min="100"
+                                step="100"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Strategy Selection -->
+                    <div class="config-card">
+                        <div class="config-header">
+                            <span class="config-icon">📊</span>
+                            <h3 class="config-title">Estratégia de Alocação</h3>
+                        </div>
+                        <select id="strategy-selector" class="config-select">
+                            <option value="aggressive">🔥 Agressiva (Growth Focus)</option>
+                            <option value="balanced" selected>⚖️ Balanceada (Mix Quality/Growth)</option>
+                            <option value="conservative">🛡️ Conservadora (Quality Focus)</option>
+                        </select>
+                    </div>
+
+                    <!-- Time Horizon -->
+                    <div class="config-card">
+                        <div class="config-header">
+                            <span class="config-icon">📅</span>
+                            <h3 class="config-title">Horizonte de Tempo</h3>
+                        </div>
+                        <select id="time-horizon" class="config-select">
+                            <option value="1">1 Ano</option>
+                            <option value="3" selected>3 Anos</option>
+                            <option value="5">5 Anos</option>
+                            <option value="10">10 Anos</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Run Simulation Button -->
+                <div class="config-actions">
+                    <button class="btn-simulate" onclick="runSimulation()">
+                        <span class="btn-icon">🚀</span>
+                        <span class="btn-text">Executar Simulação</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Stock Selection Chips -->
+            <section class="stock-selection-section">
+                <div class="section-header-sim">
+                    <h3 class="section-title-sim">
+                        <span class="title-icon-sim">📈</span>
+                        Selecione as ações para o portfólio
+                    </h3>
+                    <div class="selection-info">
+                        <span id="selected-count">0</span> ações selecionadas
+                    </div>
+                </div>
+                <div class="chips-container" id="stock-chips">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Simulation Results -->
+            <section class="simulation-results" id="simulation-results" style="display: none;">
+                <h3 class="results-title">
+                    <span class="results-icon">📊</span>
+                    Resultados da Simulação
+                </h3>
+
+                <!-- Results Summary Cards -->
+                <div class="results-summary">
+                    <div class="summary-card">
+                        <div class="summary-label">Valor Investido</div>
+                        <div class="summary-value" id="total-invested">R$ 0</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-label">Valor Projetado</div>
+                        <div class="summary-value summary-success" id="projected-value">R$ 0</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-label">Retorno Esperado</div>
+                        <div class="summary-value summary-info" id="expected-return">+0%</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-label">CAGR</div>
+                        <div class="summary-value" id="cagr">0%</div>
+                    </div>
+                </div>
+
+                <!-- Charts Grid -->
+                <div class="results-charts">
+                    <!-- Allocation Pie Chart -->
+                    <div class="result-chart-card">
+                        <div class="result-chart-header">
+                            <h4 class="result-chart-title">Alocação do Portfólio</h4>
+                        </div>
+                        <div class="result-chart-wrapper">
+                            <canvas id="allocationChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Projection Line Chart -->
+                    <div class="result-chart-card">
+                        <div class="result-chart-header">
+                            <h4 class="result-chart-title">Projeção de Patrimônio</h4>
+                        </div>
+                        <div class="result-chart-wrapper">
+                            <canvas id="projectionChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed Allocation Table -->
+                <div class="allocation-table-wrapper">
+                    <h4 class="allocation-table-title">Detalhamento da Alocação</h4>
+                    <table class="allocation-table">
+                        <thead>
+                            <tr>
+                                <th>Ticker</th>
+                                <th>Empresa</th>
+                                <th>Peso (%)</th>
+                                <th>Valor Alocado</th>
+                                <th>Upside Esperado</th>
+                                <th>Valor Projetado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="allocation-table-body">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="footer-main">
+                <strong>B3 SmallCaps Intelligence Platform</strong> • Atualizado em Novembro 2025
+            </p>
+            <p class="footer-disclaimer">
+                Disclaimer: Simulações são baseadas em projeções e não garantem resultados futuros.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="utils.js"></script>
+    <script src="data-companies-enhanced.js"></script>
+    <script src="scoring-engine.js"></script>
+    <script src="ui-manager.js"></script>
+    <script src="charts-manager.js"></script>
+</body>
+</html>

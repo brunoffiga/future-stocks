@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análise Profunda | SmallCaps B3 Intelligence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="nav-logo-icon">B3</div>
+                <span class="logo-text">SmallCaps Intelligence</span>
+                <span class="version-badge">v3.0 EXEC</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+                <li><a href="analysis.html" class="nav-link active">Análise Profunda</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="analysis-layout">
+            <div class="analysis-toolbar">
+                <div class="toolbar-group">
+                    <label>Filtrar Setor:</label>
+                    <select id="heatmap-sector-filter" class="filter-select-smart">
+                        <option value="all">Todos</option>
+                    </select>
+                </div>
+                <div class="toolbar-group">
+                    <label>Horizonte:</label>
+                    <select id="heatmap-horizon-filter" class="filter-select-smart">
+                        <option value="all">Todos</option>
+                        <option value="curto">Curto</option>
+                        <option value="medio">Médio</option>
+                        <option value="longo">Longo</option>
+                    </select>
+                </div>
+                <button class="btn-primary" id="btn-create-event">
+                    + Criar Evento / Tag
+                </button>
+            </div>
+
+            <div id="heatmap-container" style="width: 100%; height: 700px; background: #0a0e27; border-radius: 12px; overflow: hidden; position: relative;">
+            </div>
+
+            <div id="heatmap-tooltip" class="heatmap-tooltip"></div>
+        </div>
+    </div>
+
+    <div id="analysis-sidebar" class="analysis-sidebar"></div>
+
+    <div id="event-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Novo Evento de Mercado</h3>
+                <button class="modal-close" id="close-event-modal">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Título do Evento</label>
+                    <input type="text" id="evt-title" class="filter-input-smart" placeholder="Ex: Alta do Brent">
+                </div>
+                <div class="form-group">
+                    <label>Driver Afetado</label>
+                    <select id="evt-driver" class="filter-select-smart"></select>
+                </div>
+                <div class="form-group">
+                    <label>Direção / Magnitude</label>
+                    <select id="evt-direction" class="filter-select-smart">
+                        <option value="1.5">Alta Forte (++)</option>
+                        <option value="0.8">Alta Moderada (+)</option>
+                        <option value="0">Neutro / Notícia</option>
+                        <option value="-0.8">Queda Moderada (-)</option>
+                        <option value="-1.5">Queda Forte (--)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Notas</label>
+                    <textarea id="evt-notes" class="filter-input-smart" rows="3"></textarea>
+                </div>
+                <button class="btn-primary full-width" id="btn-save-event">Salvar Cenário & Recalcular</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="footer-main">
+                <strong>B3 SmallCaps Intelligence Platform</strong> • Heatmap Engine v3.0
+            </p>
+        </div>
+    </footer>
+
+    <script src="utils.js"></script>
+    <script src="data-companies-enhanced.js"></script>
+    <script src="scoring-engine.js"></script>
+    <script src="event-engine.js"></script>
+    <script src="drivers-engine.js"></script>
+    <script src="src/ui/heatmap-canvas.js"></script>
+    <script src="src/ui/sidebar.js"></script>
+    <script src="analysis-manager.js"></script>
+</body>
+</html>
